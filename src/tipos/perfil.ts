@@ -31,6 +31,16 @@ export interface CategoriaTecnologia {
 }
 
 /**
+ * Certificación oficial o credencial técnica obtenida.
+ */
+export interface Certificacion {
+  nombre: string;
+  emisor: string;
+  fecha: string;
+  urlCredencial?: string;
+}
+
+/**
  * Enlaces y canales de contacto del perfil.
  */
 export interface ContactoPerfil {
@@ -51,6 +61,7 @@ export interface Perfil {
   ubicacion: string;
   educacion: Educacion[];
   experiencia: Experiencia[];
+  certificaciones: Certificacion[];
   tecnologias: CategoriaTecnologia[];
   contacto: ContactoPerfil;
 }

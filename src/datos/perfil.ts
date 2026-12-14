@@ -35,6 +35,20 @@ export const perfilProfesional: Perfil = {
       ],
     },
   ],
+  certificaciones: [
+    {
+      nombre: "AWS Certified Cloud Practitioner",
+      emisor: "Amazon Web Services (AWS)",
+      fecha: "Noviembre 2026",
+      // TODO: Agregar el enlace de verificación en Credly cuando esté disponible.
+    },
+    {
+      nombre: "AWS Certified AI Practitioner",
+      emisor: "Amazon Web Services (AWS)",
+      fecha: "Octubre 2026",
+      // TODO: Agregar el enlace de verificación en Credly cuando esté disponible.
+    },
+  ],
   tecnologias: [
     {
       nombre: "Frontend y Web",
@@ -58,7 +72,7 @@ export const perfilProfesional: Perfil = {
       nombre: "Herramientas y Nube",
       descripcion:
         "Control de versiones, colaboración en equipo y despliegue en la nube.",
-      items: ["Git", "GitHub", "Google Cloud"],
+      items: ["Git", "GitHub", "AWS", "Google Cloud"],
     },
   ],
   contacto: {

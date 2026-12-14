@@ -1,4 +1,11 @@
-import { Briefcase, CheckCircle2, Compass, GraduationCap } from "lucide-react";
+import {
+  Award,
+  Briefcase,
+  CheckCircle2,
+  Compass,
+  ExternalLink,
+  GraduationCap,
+} from "lucide-react";
 import { perfilProfesional } from "@/datos/perfil";
 
 /**
@@ -123,6 +130,61 @@ export function SobreMi() {
             </article>
           ))}
         </div>
+
+        <article className="rounded-3xl border border-borde bg-superficie p-8 lg:col-span-12">
+          <div className="mb-6 flex items-center gap-3">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-borde bg-fondo text-acento">
+              <Award className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="font-sans text-xl font-semibold text-texto">
+                Certificaciones
+              </h3>
+              <p className="text-sm text-texto-secundario">
+                Credenciales oficiales en nube e inteligencia artificial
+              </p>
+            </div>
+          </div>
+
+          <ul
+            aria-label="Lista de certificaciones oficiales"
+            className="grid grid-cols-1 gap-4 md:grid-cols-2"
+          >
+            {perfilProfesional.certificaciones.map((certificacion) => (
+              <li
+                key={certificacion.nombre}
+                className="flex flex-col justify-between gap-3 rounded-2xl border border-borde bg-fondo p-5 sm:flex-row sm:items-center"
+              >
+                <div className="space-y-1">
+                  <p className="font-sans text-base font-semibold text-texto">
+                    {certificacion.nombre}
+                  </p>
+                  <p className="text-sm text-texto-secundario">
+                    {certificacion.emisor}
+                  </p>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-3">
+                  <span className="rounded-full border border-borde bg-superficie px-3 py-1 font-mono text-xs text-acento">
+                    {certificacion.fecha}
+                  </span>
+
+                  {certificacion.urlCredencial && (
+                    <a
+                      href={certificacion.urlCredencial}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Verificar credencial ${certificacion.nombre} (se abre en una pestaña nueva)`}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-borde bg-superficie text-texto-secundario transition-colors hover:border-acento hover:text-texto"
+                    >
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </article>
       </div>
     </section>
   );
