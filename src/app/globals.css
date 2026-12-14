@@ -38,3 +38,31 @@ body {
   color: var(--texto);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+@layer base {
+  /* Indicador de foco visible con alto contraste para navegación por teclado (WCAG AA) */
+  :focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 3px;
+  }
+
+  /* Evita dibujar un contorno alrededor del contenedor principal al usar el enlace de salto */
+  #contenido-principal:focus {
+    outline: none;
+  }
+}
+
+/* Respeta la preferencia del sistema para reducir movimiento y animaciones */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
