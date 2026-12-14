@@ -1,0 +1,13 @@
+# Dependencias y artefactos generados localmente
+node_modules
+.next
+
+# Control de versiones y documentación local
+.git
+.gitignore
+README.md
+AGENTS.md
+
+# Variables de entorno y registros locales
+.env*
+npm-debug.log*

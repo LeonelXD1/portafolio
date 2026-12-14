@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Genera salida autónoma (.next/standalone) optimizada para contenedores Docker y Cloud Run.
+  output: "standalone",
   turbopack: {
     rules: {
       "*.css": {
