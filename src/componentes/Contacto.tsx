@@ -8,6 +8,7 @@ import {
   Mail,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { AnimacionEntrada } from "@/componentes/AnimacionEntrada";
 import { perfilProfesional } from "@/datos/perfil";
 
 type EstadoCopiado = "inactivo" | "copiado" | "error";
@@ -60,7 +61,8 @@ export function Contacto() {
       aria-labelledby="titulo-contacto"
       className="mx-auto max-w-5xl scroll-mt-20 px-6 py-20 pb-28"
     >
-      <div className="rounded-3xl border border-borde bg-superficie p-8 sm:p-10">
+      <AnimacionEntrada>
+        <div className="rounded-3xl border border-borde bg-superficie p-8 sm:p-10">
         <div className="max-w-2xl space-y-3">
           <p className="font-mono text-xs uppercase tracking-wider text-acento">
             Contacto
@@ -190,7 +192,8 @@ export function Contacto() {
             </ul>
           </div>
         </div>
-      </div>
+        </div>
+      </AnimacionEntrada>
     </section>
   );
 }

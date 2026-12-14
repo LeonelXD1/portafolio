@@ -1,4 +1,5 @@
 import { Layers } from "lucide-react";
+import { AnimacionEntrada } from "@/componentes/AnimacionEntrada";
 import { perfilProfesional } from "@/datos/perfil";
 
 /**
@@ -24,11 +25,13 @@ export function Tecnologias() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {perfilProfesional.tecnologias.map((categoria) => (
-          <article
+        {perfilProfesional.tecnologias.map((categoria, indice) => (
+          <AnimacionEntrada
             key={categoria.nombre}
-            className="flex flex-col justify-between rounded-3xl border border-borde bg-superficie p-7"
+            retraso={indice * 0.06}
+            claseAdicional="flex"
           >
+            <article className="flex w-full flex-col justify-between rounded-3xl border border-borde bg-superficie p-7">
             <div className="space-y-2">
               <div className="flex items-center gap-2.5">
                 <Layers
@@ -59,6 +62,7 @@ export function Tecnologias() {
               ))}
             </ul>
           </article>
+          </AnimacionEntrada>
         ))}
       </div>
     </section>

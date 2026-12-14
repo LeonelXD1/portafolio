@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -108,7 +109,11 @@ function ContenidoModalCasoEstudio({
   }, [alCerrar, irACapturaAnterior, irACapturaSiguiente, totalCapturas]);
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm sm:p-6"
       onClick={(evento) => {
         if (evento.target === evento.currentTarget) {
@@ -116,11 +121,15 @@ function ContenidoModalCasoEstudio({
         }
       }}
     >
-      <div
+      <motion.div
         ref={contenedorModalRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="titulo-modal-caso-estudio"
+        initial={{ opacity: 0, scale: 0.97, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.97, y: 12 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
         className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-borde bg-superficie p-6 shadow-2xl sm:p-8"
       >
         <div className="flex items-start justify-between gap-4 border-b border-borde pb-5">
@@ -341,8 +350,8 @@ function ContenidoModalCasoEstudio({
             </button>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -353,15 +362,15 @@ export function ModalCasoEstudio({
   proyecto,
   alCerrar,
 }: PropiedadesModalCasoEstudio) {
-  if (!proyecto) {
-    return null;
-  }
-
   return (
-    <ContenidoModalCasoEstudio
-      key={proyecto.id}
-      proyecto={proyecto}
-      alCerrar={alCerrar}
-    />
+    <AnimatePresence>
+      {proyecto && (
+        <ContenidoModalCasoEstudio
+          key={proyecto.id}
+          proyecto={proyecto}
+          alCerrar={alCerrar}
+        />
+      )}
+    </AnimatePresence>
   );
 }

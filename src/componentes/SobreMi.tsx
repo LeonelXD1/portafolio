@@ -6,6 +6,7 @@ import {
   ExternalLink,
   GraduationCap,
 } from "lucide-react";
+import { AnimacionEntrada } from "@/componentes/AnimacionEntrada";
 import { perfilProfesional } from "@/datos/perfil";
 
 /**
@@ -33,10 +34,11 @@ export function SobreMi() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {perfilProfesional.experiencia.map((item) => (
-          <article
+          <AnimacionEntrada
             key={`${item.empresa}-${item.rol}`}
-            className="flex flex-col justify-between rounded-3xl border border-borde bg-superficie p-8 lg:col-span-7"
+            claseAdicional="flex lg:col-span-7"
           >
+            <article className="flex w-full flex-col justify-between rounded-3xl border border-borde bg-superficie p-8">
             <div className="space-y-5">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
@@ -78,9 +80,13 @@ export function SobreMi() {
               </ul>
             </div>
           </article>
+          </AnimacionEntrada>
         ))}
 
-        <div className="flex flex-col gap-6 lg:col-span-5">
+        <AnimacionEntrada
+          retraso={0.08}
+          claseAdicional="flex flex-col gap-6 lg:col-span-5"
+        >
           {perfilProfesional.educacion.map((item) => (
             <article
               key={`${item.institucion}-${item.carrera}`}
@@ -129,9 +135,10 @@ export function SobreMi() {
               </div>
             </article>
           ))}
-        </div>
+        </AnimacionEntrada>
 
-        <article className="rounded-3xl border border-borde bg-superficie p-8 lg:col-span-12">
+        <AnimacionEntrada retraso={0.14} claseAdicional="lg:col-span-12">
+          <article className="rounded-3xl border border-borde bg-superficie p-8">
           <div className="mb-6 flex items-center gap-3">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-borde bg-fondo text-acento">
               <Award className="h-5 w-5" aria-hidden="true" />
@@ -185,6 +192,7 @@ export function SobreMi() {
             ))}
           </ul>
         </article>
+        </AnimacionEntrada>
       </div>
     </section>
   );

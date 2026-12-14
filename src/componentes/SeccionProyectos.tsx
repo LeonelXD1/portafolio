@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -129,7 +130,15 @@ export function SeccionProyectos() {
       {proyectoActivo ? (
         <div className="space-y-6">
           <article className="relative overflow-hidden rounded-3xl border border-borde bg-superficie p-6 sm:p-8 lg:p-10">
-            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={proyectoActivo.id}
+                initial={{ opacity: 0, x: 18 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -18 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12"
+              >
               <div className="relative lg:col-span-7">
                 <div
                   aria-hidden="true"
@@ -231,7 +240,8 @@ export function SeccionProyectos() {
                     )}
                 </div>
               </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </article>
 
           <div

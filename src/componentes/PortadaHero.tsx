@@ -1,4 +1,5 @@
 import { ArrowDownRight, Mail } from "lucide-react";
+import { AnimacionEntrada } from "@/componentes/AnimacionEntrada";
 import { perfilProfesional } from "@/datos/perfil";
 
 /**
@@ -15,19 +16,21 @@ export function PortadaHero() {
       className="mx-auto max-w-5xl px-6 py-24 md:py-32"
     >
       <div className="flex flex-col items-start gap-6">
-        <p className="inline-flex items-center rounded-full border border-borde bg-superficie px-3.5 py-1.5 font-mono text-xs text-texto-secundario">
-          <span>{perfilProfesional.ubicacion}</span>
-          {educacionPrincipal && (
-            <>
-              <span className="mx-2 text-acento" aria-hidden="true">
-                ·
-              </span>
-              <span>{educacionPrincipal.periodo}</span>
-            </>
-          )}
-        </p>
+        <AnimacionEntrada retraso={0}>
+          <p className="inline-flex items-center rounded-full border border-borde bg-superficie px-3.5 py-1.5 font-mono text-xs text-texto-secundario">
+            <span>{perfilProfesional.ubicacion}</span>
+            {educacionPrincipal && (
+              <>
+                <span className="mx-2 text-acento" aria-hidden="true">
+                  ·
+                </span>
+                <span>{educacionPrincipal.periodo}</span>
+              </>
+            )}
+          </p>
+        </AnimacionEntrada>
 
-        <div className="space-y-4">
+        <AnimacionEntrada retraso={0.08} claseAdicional="space-y-4">
           <h1
             id="titulo-portada"
             className="font-sans text-4xl font-bold tracking-tight text-texto sm:text-5xl md:text-6xl"
@@ -39,13 +42,18 @@ export function PortadaHero() {
             {perfilProfesional.titular} con enfoque en{" "}
             <span className="text-acento">{perfilProfesional.enfoque}</span>.
           </p>
-        </div>
+        </AnimacionEntrada>
 
-        <p className="max-w-2xl text-base leading-relaxed text-texto-secundario sm:text-lg">
-          {perfilProfesional.resumen}
-        </p>
+        <AnimacionEntrada retraso={0.16}>
+          <p className="max-w-2xl text-base leading-relaxed text-texto-secundario sm:text-lg">
+            {perfilProfesional.resumen}
+          </p>
+        </AnimacionEntrada>
 
-        <div className="mt-2 flex flex-wrap items-center gap-4">
+        <AnimacionEntrada
+          retraso={0.24}
+          claseAdicional="mt-2 flex flex-wrap items-center gap-4"
+        >
           <a
             href="#proyectos"
             className="inline-flex items-center gap-2 rounded-full bg-acento px-6 py-3 text-sm font-medium text-white transition-colors hover:opacity-90 dark:bg-indigo-600 dark:hover:bg-indigo-500"
@@ -61,7 +69,7 @@ export function PortadaHero() {
             <Mail className="h-4 w-4" aria-hidden="true" />
             <span>Contactar</span>
           </a>
-        </div>
+        </AnimacionEntrada>
       </div>
     </section>
   );
