@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Paleta base del sistema de diseño (modo claro por defecto) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fondo: #fafafa;
+  --superficie: #ffffff;
+  --texto: #09090b;
+  --texto-secundario: #52525b;
+  --borde: #e4e4e7;
+  --acento: #4f46e5;
+}
+
+/* Paleta para modo oscuro activado por clase .dark */
+.dark {
+  --fondo: #09090b;
+  --superficie: #111114;
+  --texto: #fafafa;
+  --texto-secundario: #a1a1aa;
+  --borde: #27272a;
+  --acento: #6366f1;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-texto: var(--texto);
+  --color-texto-secundario: var(--texto-secundario);
+  --color-borde: var(--borde);
+  --color-acento: var(--acento);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: var(--font-sans), system-ui, sans-serif;
 }

@@ -1,69 +1,95 @@
-import Image from "next/image";
-
-export default function Home() {
+export default function PaginaInicio() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="mx-auto flex max-w-5xl flex-col gap-16 px-6 py-24">
+      <section className="flex flex-col items-start gap-6 py-12">
+        <span className="inline-flex items-center rounded-full border border-borde bg-superficie px-3 py-1 font-mono text-xs text-acento">
+          Etapa 2 · Sistema de diseño y fuentes
+        </span>
+
+        <h1 className="max-w-2xl font-sans text-4xl font-bold tracking-tight text-texto sm:text-5xl">
+          Verificación visual de tipografía, paleta y barra de navegación
+        </h1>
+
+        <p className="max-w-xl text-base leading-relaxed text-texto-secundario sm:text-lg">
+          Esta vista temporal permite comprobar la fuente principal{" "}
+          <strong className="font-semibold text-texto">Plus Jakarta Sans</strong>{" "}
+          junto con la fuente monoespaciada{" "}
+          <code className="rounded border border-borde bg-superficie px-1.5 py-0.5 font-mono text-sm text-texto">
+            JetBrains Mono
+          </code>
+          , el contraste en modo claro y oscuro, y el efecto translúcido al
+          desplazarse.
+        </p>
+      </section>
+
+      <section
+        id="proyectos"
+        className="scroll-mt-24 rounded-2xl border border-borde bg-superficie p-8 shadow-sm"
+      >
+        <div className="flex flex-col items-start gap-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-texto-secundario">
+            Tarjeta de prueba · Superficie y borde
+          </span>
+
+          <h2 className="font-sans text-2xl font-semibold text-texto">
+            Componente con tokens del sistema de diseño
+          </h2>
+
+          <p className="max-w-xl text-sm leading-relaxed text-texto-secundario">
+            Esta tarjeta utiliza los colores definidos para superficie, bordes y
+            jerarquía tipográfica en ambos modos de tema.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#contacto"
+            className="mt-2 inline-flex items-center justify-center rounded-lg bg-acento px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acento focus-visible:ring-offset-2"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+            Acción con acento índigo
           </a>
         </div>
-      </main>
+      </section>
+
+      <section
+        id="sobre-mi"
+        className="scroll-mt-24 rounded-2xl border border-borde bg-superficie/60 p-8 py-24"
+      >
+        <span className="font-mono text-xs text-acento">
+          #sobre-mi · Zona de desplazamiento
+        </span>
+        <h2 className="mt-3 font-sans text-xl font-semibold text-texto">
+          Área adicional para probar el desplazamiento
+        </h2>
+        <p className="mt-2 max-w-xl text-sm text-texto-secundario">
+          Desplaza la página hacia abajo y hacia arriba para observar el desenfoque
+          translúcido de la barra superior fija y alterna entre modo claro y
+          oscuro desde el selector.
+        </p>
+      </section>
+
+      <section
+        id="tecnologias"
+        className="scroll-mt-24 rounded-2xl border border-borde bg-superficie/60 p-8 py-24"
+      >
+        <span className="font-mono text-xs text-acento">
+          #tecnologias · Verificación de enlaces
+        </span>
+        <p className="mt-3 text-sm text-texto-secundario">
+          Sección temporal para validar el desplazamiento suave desde la barra
+          de navegación.
+        </p>
+      </section>
+
+      <section
+        id="contacto"
+        className="scroll-mt-24 rounded-2xl border border-borde bg-superficie/60 p-8 py-24"
+      >
+        <span className="font-mono text-xs text-acento">
+          #contacto · Fin de página de prueba
+        </span>
+        <p className="mt-3 text-sm text-texto-secundario">
+          Sección temporal previa al pie de página.
+        </p>
+      </section>
     </div>
   );
 }
